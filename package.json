@@ -1,0 +1,37 @@
+{
+  "name": "@hemingworks-labs/hwx-remote",
+  "version": "0.1.0",
+  "description": "HWX Remote signed Linux x64 launcher - source review, execution held",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "hwx-remote": "./bin/hwx-remote.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "bin/hwx-remote.mjs",
+    "lib/cli.mjs",
+    "lib/native-download.mjs",
+    "lib/native-launch.mjs",
+    "lib/native-release.mjs",
+    "lib/public-linux-v2.mjs",
+    "README.md",
+    "release/manifest.json",
+    "release/manifest.sig",
+    "LICENSE"
+  ],
+  "scripts": {
+    "check": "node --check bin/hwx-remote.mjs && node --check lib/cli.mjs && node --check lib/native-release.mjs && node --check lib/native-launch.mjs && node --check lib/native-download.mjs && node --check lib/public-linux-v2.mjs",
+    "test:offline": "node --test test/*.test.mjs"
+  },
+  "dependencies": {},
+  "optionalDependencies": {},
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HemingWorks-Labs/hwx-remote.git"
+  },
+  "homepage": "https://github.com/HemingWorks-Labs/hwx-remote"
+}
