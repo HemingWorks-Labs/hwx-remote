@@ -20,3 +20,12 @@ for(const [name,a,b,t,p] of [['tampered manifest',Buffer.from(raw.map((v,i)=>i==
 test('unverified manifest rejected before fetch',async()=>{let calls=0;await assert.rejects(downloadSignedProductV2Artifact({manifest:m,releaseOrigin:FIRST_PARTY_NATIVE_ORIGIN,fetchImpl:async()=>{calls++;throw Error('unexpected fetch')}}));assert.equal(calls,0);});
 test('wrong origin rejected before fetch',async()=>{const verified=sourceOnlyVerifyProductManifestV2(raw,sig,at,pin);let calls=0;await assert.rejects(downloadSignedProductV2Artifact({manifest:verified,releaseOrigin:'https://example.invalid',fetchImpl:async()=>{calls++;throw Error('unexpected fetch')}}));assert.equal(calls,0);});
 for(const [args,status,msg] of [[['--version'],0,'0.1.0 (SIGNED_REVIEW_ONLY_NOT_PUBLISHED)'],[['--help'],0,'native execution remain disabled'],[['remote'],78,'NATIVE_RELEASE_UNAVAILABLE'],[['remote','--logout'],78,'NATIVE_RELEASE_UNAVAILABLE'],[['logout'],64,'INVALID_COMMAND'],[['remote','--url','https://example.invalid'],64,'INVALID_COMMAND']])test('CLI '+args.join(' '),()=>{const r=spawnSync(process.execPath,[root+'bin/hwx-remote.mjs',...args],{encoding:'utf8',timeout:10000});assert.equal(r.status,status);assert((r.stdout+r.stderr).includes(msg));assert(!(r.stdout+r.stderr).includes('Device ready'));});
+
+test('persistent dual-use declaration in the exact held package',()=>{
+  assert.deepEqual(meta.contentPolicy,{class:'dual-use'});
+  assert.equal(meta.files.filter(p=>p==='DISCLOSURE').length,1);
+  assert.equal(meta.private,true);
+  assert.equal(cli.RELEASE_EXECUTION_QUALIFIED,false);
+  const text=readFileSync(root+'DISCLOSURE','utf8');
+  for(const fragment of ['explicitly owner-authorized','security-relevant','refuses native','revocable device authorization','not the proprietary native client'])assert(text.includes(fragment));
+});

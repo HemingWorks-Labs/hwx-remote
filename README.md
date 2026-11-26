@@ -24,6 +24,13 @@ npm pack --offline --ignore-scripts --dry-run
 
 The manual validation workflow has no publishing or OIDC permission.
 
+## Dual-use disclosure
+
+HWX Remote has security-relevant remote access functionality. See
+[DISCLOSURE](DISCLOSURE) for its intended legitimate use and current
+source-review limitations. The package declares `contentPolicy.class` as
+`dual-use`. This declaration is not an npm approval or release authorization.
+
 ## License
 
 The public launcher source, tests and documentation are MIT licensed; see [LICENSE](LICENSE). This license does not grant rights to the separately distributed proprietary Rust executable, its source or the hosted HemingWorks service. The signed release files authenticate the native artifact; they do not grant a license to it.

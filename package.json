@@ -20,7 +20,8 @@
     "README.md",
     "release/manifest.json",
     "release/manifest.sig",
-    "LICENSE"
+    "LICENSE",
+    "DISCLOSURE"
   ],
   "scripts": {
     "check": "node --check bin/hwx-remote.mjs && node --check lib/cli.mjs && node --check lib/native-release.mjs && node --check lib/native-launch.mjs && node --check lib/native-download.mjs && node --check lib/public-linux-v2.mjs",
@@ -33,5 +34,8 @@
     "type": "git",
     "url": "git+https://github.com/HemingWorks-Labs/hwx-remote.git"
   },
-  "homepage": "https://github.com/HemingWorks-Labs/hwx-remote"
+  "homepage": "https://github.com/HemingWorks-Labs/hwx-remote",
+  "contentPolicy": {
+    "class": "dual-use"
+  }
 }

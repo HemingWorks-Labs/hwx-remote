@@ -1,0 +1,24 @@
+HWX Remote - dual-use functionality and intended legitimate use
+
+HWX Remote is designed for legitimate, explicitly owner-authorized remote
+access and task assistance on computers the operator is entitled to
+administer. The project includes security-relevant remote filesystem and
+process functionality. Such capabilities can support legitimate
+administration and can also be misused for unauthorized access,
+surveillance, or execution.
+
+The Node launcher is intended to retrieve a separately distributed native
+Linux client from a fixed first-party HTTPS origin, verify its signed release
+manifest and exact artifact bytes, and hand off to that client. The design
+requires device registration, authenticated service authorization,
+matching device codes and explicit browser confirmation. It is intended to
+operate within the local operating system account permissions, with
+revocable device authorization. Do not use HWX Remote on devices or data
+without the relevant owner's informed authorization.
+
+This source-review package is private and deliberately refuses native
+execution, device pairing and logout. It does not grant remote access or
+demonstrate a production Task. The MIT license covers the public launcher,
+tests and documentation, not the proprietary native client or hosted
+service. Any future production release must accurately describe its actual
+qualified capabilities and preserve this disclosure.
